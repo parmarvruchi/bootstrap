@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Children Books - Online Bookstore</title>
+  <link href="../css/bootstrap.css" rel="stylesheet" />
+  <script src="../js/bootstrap.bundle.js"></script>
+</head>
+<body>
+
+<!-- Fixed Top Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">Book Store</a>
+
+    <div class="dropdown ms-auto">
+      <button class="btn btn-outline-light" type="button"
+              data-bs-toggle="dropdown" aria-expanded="false">
+        🛒 Cart <span id="cart-count" class="badge bg-danger">0</span>
+      </button>
+      <ul id="cart-dropdown" class="dropdown-menu dropdown-menu-end p-3"
+          style="min-width: 350px; max-height: 400px; overflow-y: auto;">
+        <li class="text-muted">Your cart is empty.</li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Spacer -->
+<div style="height: 70px;"></div>
+
+<div class="container">
+  <h2 class="mb-4 text-center text-white bg-primary p-3 rounded">Children Books Collection</h2>
+
+  <!-- Book 1 -->
+  <div class="row mb-5 align-items-center">
+    <div class="col-md-4">
+      <img src="../img/charlie_chocolate_factory.jpeg" alt="Charlie and the Chocolate Factory" class="img-fluid rounded" />
+    </div>
+    <div class="col-md-8">
+      <h3 class="bg-info text-dark p-2 rounded">1. Charlie and the Chocolate Factory</h3>
+      <p>Written by Roald Dahl, Charlie Bucket wins a golden ticket to visit Willy Wonka's mysterious chocolate factory.</p>
+      <h6><strong>Price:</strong> ₹399</h6>
+      <div>
+        <button class="btn btn-primary me-2" onclick="addToCart('Charlie and the Chocolate Factory', '../img/charlie_chocolate_factory.jpeg', 399)">🛒 Add to Cart</button>
+        <button class="btn btn-success" onclick="buyNow('Charlie and the Chocolate Factory', '../img/charlie_chocolate_factory.jpeg', 399)">💳 Buy Now</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Book 2 -->
+  <div class="row mb-5 align-items-center">
+    <div class="col-md-4">
+      <img src="../img/matilda.jpeg" alt="Matilda" class="img-fluid rounded" />
+    </div>
+    <div class="col-md-8">
+      <h3 class="bg-info text-dark p-2 rounded">2. Matilda</h3>
+      <p>Matilda, written by Roald Dahl, is a story about a brilliant little girl with extraordinary powers and her journey to overcome her neglectful parents and cruel headmistress.</p>
+      <h6><strong>Price:</strong> ₹299</h6>
+      <div>
+        <button class="btn btn-primary me-2" onclick="addToCart('Matilda', '../img/matilda.jpeg', 299)">🛒 Add to Cart</button>
+        <button class="btn btn-success" onclick="buyNow('Matilda', '../img/matilda.jpeg', 299)">💳 Buy Now</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Book 3 -->
+  <div class="row mb-5 align-items-center">
+    <div class="col-md-4">
+      <img src="../img/harry_potter.jpeg" alt="Harry Potter - Children Edition" class="img-fluid rounded" />
+    </div>
+    <div class="col-md-8">
+      <h3 class="bg-info text-dark p-2 rounded">3. Harry Potter - Children Edition</h3>
+      <p>The Harry Potter Children Edition simplifies the magical adventures of Harry Potter for younger readers, making the story fun and easy to understand.</p>
+      <h6><strong>Price:</strong> ₹399</h6>
+      <div>
+        <button class="btn btn-primary me-2" onclick="addToCart('Harry Potter - Children Edition', '../img/harry_potter.jpeg', 399)">🛒 Add to Cart</button>
+        <button class="btn btn-success" onclick="buyNow('Harry Potter - Children Edition', '../img/harry_potter.jpeg', 399)">💳 Buy Now</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pagination -->
+  <nav aria-label="Page navigation example">
+    <ul class="pagination justify-content-center">
+      <li class="page-item disabled"><a class="page-link" href="#">Previous</a></li>
+      <li class="page-item active"><a class="page-link" href="#">1</a></li>
+      <li class="page-item"><a class="page-link" href="child2.html">2</a></li>
+      <li class="page-item"><a class="page-link" href="#">Next</a></li>
+    </ul>
+  </nav>
+
+</div>
+
+<script>
+  const cart = [];
+
+  function updateCartDisplay() {
+    const cartCount = document.getElementById('cart-count');
+    const cartDropdown = document.getElementById('cart-dropdown');
+    cartDropdown.innerHTML = '';
+
+    if (cart.length === 0) {
+      cartCount.textContent = '0';
+      cartDropdown.innerHTML = '<li class="text-muted">Your cart is empty.</li>';
+      return;
+    }
+
+    const totalQuantity = cart.reduce((sum, item) => sum + item.quantity, 0);
+    cartCount.textContent = totalQuantity;
+
+    cart.forEach((item, index) => {
+      const li = document.createElement('li');
+      li.classList.add('mb-3');
+      li.innerHTML = `
+        <div class="d-flex align-items-center">
+          <img src="${item.image}" alt="${item.name}" style="width: 50px; height: 50px; object-fit: cover;" class="me-2 rounded" />
+          <div class="flex-grow-1">
+            <strong>${item.name}</strong><br/>
+            Quantity: ${item.quantity}<br/>
+            Price per item: ₹${item.price}<br/>
+            Subtotal: ₹${item.price * item.quantity}
+          </div>
+          <button class="btn btn-sm btn-danger ms-2" onclick="removeFromCart(${index})">Remove</button>
+        </div>
+      `;
+      cartDropdown.appendChild(li);
+    });
+
+    const divider = document.createElement('li');
+    divider.innerHTML = '<hr class="dropdown-divider">';
+    cartDropdown.appendChild(divider);
+
+    const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+
+    const totalLi = document.createElement('li');
+    totalLi.classList.add('mb-2', 'text-end');
+    totalLi.innerHTML = `<strong>Total books: ${totalQuantity} | Total Price: ₹${totalPrice}</strong>`;
+    cartDropdown.appendChild(totalLi);
+
+    const buyAllLi = document.createElement('li');
+    buyAllLi.classList.add('text-center');
+    buyAllLi.innerHTML = `<button class="btn btn-success w-100" onclick="buyAll()">💳 Buy All</button>`;
+    cartDropdown.appendChild(buyAllLi);
+  }
+
+  function addToCart(name, image, price) {
+    const index = cart.findIndex(item => item.name === name);
+    if (index !== -1) {
+      cart[index].quantity += 1;
+    } else {
+      cart.push({ name, image, price, quantity: 1 });
+    }
+    updateCartDisplay();
+  }
+
+  function removeFromCart(index) {
+    cart.splice(index, 1);
+    updateCartDisplay();
+  }
+
+  function buyNow(name, image, price) {
+    window.location.href = `../buy.html?book=${encodeURIComponent(name)}&price=${price}&img=${encodeURIComponent(image)}`;
+  }
+
+  function buyAll() {
+    const params = cart.map(item =>
+      `book=${encodeURIComponent(item.name)}&quantity=${item.quantity}&price=${item.price}&img=${encodeURIComponent(item.image)}`
+    ).join('&');
+    window.location.href = `../buy.html?${params}`;
+  }
+
+  updateCartDisplay();
+</script>
+
+</body>
+</html>

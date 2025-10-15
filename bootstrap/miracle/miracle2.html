@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Miracle Books - Page 2</title>
+  <link href="../css/bootstrap.css" rel="stylesheet">
+  <script src="../js/bootstrap.bundle.js"></script>
+</head>
+<body class="bg-light py-5">
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">Book Store</a>
+    <div class="dropdown ms-auto">
+      <button class="btn btn-outline-light" type="button"
+              data-bs-toggle="dropdown" aria-expanded="false">
+        🛒 Cart <span id="cart-count" class="badge bg-danger">0</span>
+      </button>
+      <ul id="cart-dropdown" class="dropdown-menu dropdown-menu-end p-3"
+          style="min-width: 350px; max-height: 400px; overflow-y: auto;">
+        <li class="text-muted">Your cart is empty.</li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Spacer -->
+<div style="height: 70px;"></div>
+
+<div class="container">
+  <h2 class="mb-4 text-center text-white bg-primary p-3 rounded">Miracle Books Collection - Page 2</h2>
+
+  <!-- Book 4 -->
+  <div class="row mb-5 align-items-center">
+    <div class="col-md-4">
+      <img src="../img/miracle4.jpeg" alt="Miracle Book 4" class="img-fluid rounded" />
+    </div>
+    <div class="col-md-8">
+      <h3 class="bg-info text-dark p-2 rounded">4. The Power of Now</h3>
+      <p>“The Power of Now” by Eckhart Tolle teaches how to live fully in the present moment and attain spiritual awakening.</p>
+      <h6><strong>Price:</strong> ₹499</h6>
+      <div>
+        <button class="btn btn-primary me-2" onclick="addToCart('The Power of Now', '../img/miracle4.jpeg', 499)">🛒 Add to Cart</button>
+        <button class="btn btn-success" onclick="buyNow('The Power of Now', '../img/miracle4.jpeg', 499)">💳 Buy Now</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Book 5 -->
+  <div class="row mb-5 align-items-center">
+    <div class="col-md-4">
+      <img src="../img/miracle5.jpeg" alt="Miracle Book 5" class="img-fluid rounded" />
+    </div>
+    <div class="col-md-8">
+      <h3 class="bg-info text-dark p-2 rounded">5. Think and Grow Rich</h3>
+      <p>“Think and Grow Rich” by Napoleon Hill focuses on mindset, persistence, and planning to achieve financial success.</p>
+      <h6><strong>Price:</strong> ₹399</h6>
+      <div>
+        <button class="btn btn-primary me-2" onclick="addToCart('Think and Grow Rich', '../img/miracle5.jpeg', 399)">🛒 Add to Cart</button>
+        <button class="btn btn-success" onclick="buyNow('Think and Grow Rich', '../img/miracle5.jpeg', 399)">💳 Buy Now</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Book 6 -->
+  <div class="row mb-5 align-items-center">
+    <div class="col-md-4">
+      <img src="../img/miracle6.jpeg" alt="Miracle Book 6" class="img-fluid rounded" />
+    </div>
+    <div class="col-md-8">
+      <h3 class="bg-info text-dark p-2 rounded">6. The Four Agreements</h3>
+      <p>“The Four Agreements” by Don Miguel Ruiz offers a code of conduct based on ancient Toltec wisdom for personal freedom and happiness.</p>
+      <h6><strong>Price:</strong> ₹299</h6>
+      <div>
+        <button class="btn btn-primary me-2" onclick="addToCart('The Four Agreements', '../img/miracle6.jpeg', 299)">🛒 Add to Cart</button>
+        <button class="btn btn-success" onclick="buyNow('The Four Agreements', '../img/miracle6.jpeg', 299)">💳 Buy Now</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pagination -->
+    <div class="text-center my-4">
+        <a href="miracle1.html" class="btn btn-outline-primary me-2">Previous</a>
+        <a href="miracle1.html".html" class="btn btn-outline-primary me-2">1</a>
+        <a href="miracle2.html".html" class="btn btn-outline-primary me-2">2</a>
+        <a href="miracle2.html".html" class="btn btn-outline-primary">Next</a>
+    </div>
+
+<script>
+  const cart = [];
+
+  function updateCartDisplay() {
+    const cartCount = document.getElementById('cart-count');
+    const cartDropdown = document.getElementById('cart-dropdown');
+    if (!cartCount || !cartDropdown) return;
+
+    cartDropdown.innerHTML = '';
+    if (cart.length === 0) {
+      cartCount.textContent = '0';
+      cartDropdown.innerHTML = '<li class="text-muted">Your cart is empty.</li>';
+      return;
+    }
+
+    const totalQuantity = cart.reduce((sum, item) => sum + item.quantity, 0);
+    cartCount.textContent = totalQuantity;
+
+    cart.forEach((item, index) => {
+      const li = document.createElement('li');
+      li.classList.add('mb-3');
+      li.innerHTML = `
+        <div class="d-flex align-items-center">
+          <img src="${item.image}" alt="${item.name}" 
+               style="width:50px;height:50px;object-fit:cover;" class="me-2 rounded" />
+          <div class="flex-grow-1">
+            <strong>${item.name}</strong><br/>
+            Quantity: ${item.quantity}<br/>
+            Price: ₹${item.price}<br/>
+            Subtotal: ₹${item.price * item.quantity}
+          </div>
+          <button class="btn btn-sm btn-danger ms-2" onclick="removeFromCart(${index})">Remove</button>
+        </div>`;
+      cartDropdown.appendChild(li);
+    });
+
+    const divider = document.createElement('li');
+    divider.innerHTML = '<hr class="dropdown-divider">';
+    cartDropdown.appendChild(divider);
+
+    const totalPrice = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+    const totalLi = document.createElement('li');
+    totalLi.classList.add('mb-2', 'text-end');
+    totalLi.innerHTML = `<strong>Total books: ${totalQuantity} | Total Price: ₹${totalPrice}</strong>`;
+    cartDropdown.appendChild(totalLi);
+
+    const buyAllLi = document.createElement('li');
+    buyAllLi.classList.add('text-center');
+    buyAllLi.innerHTML = `<button class="btn btn-success w-100" onclick="buyAll()">💳 Buy All</button>`;
+    cartDropdown.appendChild(buyAllLi);
+  }
+
+  function addToCart(name, image, price) {
+    const index = cart.findIndex(item => item.name === name);
+    if (index !== -1) {
+      cart[index].quantity += 1;
+    } else {
+      cart.push({ name, image, price, quantity: 1 });
+    }
+    updateCartDisplay();
+  }
+
+  function removeFromCart(index) {
+    cart.splice(index, 1);
+    updateCartDisplay();
+  }
+
+  function buyNow(name, image, price) {
+    alert(`Redirecting to buy page for ${name}`);
+    // window.location.href = `buy.html?book=${encodeURIComponent(name)}&price=${encodeURIComponent(price)}&img=${encodeURIComponent(image)}`;
+  }
+
+  function buyAll() {
+    alert('Redirecting to buy page for all books in cart');
+    // window.location.href = `buy.html?...`;
+  }
+
+  function nextPage() {
+    alert('This is the last page');
+  }
+  function prevPage() {
+    window.location.href = 'miracle1.html';
+  }
+
+  updateCartDisplay();
+</script>
+
+</body>
+</html>

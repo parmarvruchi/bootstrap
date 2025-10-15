@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Book Store with Cart</title>
+  <link href="../css/bootstrap.css" rel="stylesheet" />
+  <script src="../js/bootstrap.bundle.js"></script>
+  <style>
+    body { padding-top: 70px; }
+    .toast-container { position: fixed; top: 80px; right: 20px; z-index: 1080; }
+  </style>
+</head>
+<body>
+
+<!-- Toast Container -->
+<div class="toast-container" id="toast-container"></div>
+
+<!-- Fixed Top Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">Online Book Backet</a>
+    <div class="dropdown ms-auto">
+      <button class="btn btn-outline-light" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+        🛒 Cart <span id="cart-count" class="badge bg-danger">0</span>
+      </button>
+      <ul id="cart-dropdown" class="dropdown-menu dropdown-menu-end p-3"
+          style="min-width: 350px; max-height: 400px; overflow-y: auto;">
+        <li class="text-muted">Your cart is empty.</li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="container">
+  <h2 class="mb-4 text-center text-white bg-danger p-3 w-4 rounded">Book Descriptions</h2>
+
+  <!-- Book 1 -->
+  <div class="row mb-5 align-items-center">
+    <div class="col-md-4 ">
+      <img src="../img/The_Alchemist.jpeg" alt="The Alchemist" class="img-fluid rounded" />
+    </div>
+    <div class="col-md-8">
+      <h3 class="bg-info text-dark bg-danger p-2 rounded">1. The Alchemist</h3>
+      <p>"The Alchemist," by Paulo Coelho, tells the story of Santiago...</p>
+      <h6><strong>Price:</strong><i>₹299</i></h6>
+      <div>
+        <button class="btn btn-primary me-2" onclick="addToCart('The Alchemist', '../img/The_Alchemist.jpeg', 299)">🛒 Add to Cart</button>
+        <button class="btn btn-success" onclick="buyNow('The Alchemist', '../img/The_Alchemist.jpeg', 299)">💳 Buy Now</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Book 2 -->
+  <div class="row mb-5 align-items-center">
+    <div class="col-md-4">
+      <img src="../img/harry_potter.jpeg" alt="Harry Potter" class="img-fluid rounded" />
+    </div>
+    <div class="col-md-8">
+      <h3 class="bg-info text-dark bg-danger p-2 rounded">2. Harry Potter</h3>
+      <p>The Harry Potter series, written by J.K. Rowling...</p>
+      <h6><strong>Price:</strong><i>₹499</i></h6>
+      <div>
+        <button class="btn btn-primary me-2" onclick="addToCart('Harry Potter', '../img/harry_potter.jpeg', 499)">🛒 Add to Cart</button>
+        <button class="btn btn-success" onclick="buyNow('Harry Potter', '../img/harry_potter.jpeg', 499)">💳 Buy Now</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Book 3 -->
+  <div class="row mb-5 align-items-center">
+    <div class="col-md-4">
+      <img src="../img/wings_of_fire.jpeg" alt="Wings of Fire" class="img-fluid rounded" />
+    </div>
+    <div class="col-md-8">
+      <h3 class="bg-info text-dark p-2 bg-danger rounded">3. Wings of Fire</h3>
+      <p>"Wings of Fire" is the autobiography of A.P.J. Abdul Kalam...</p>
+      <h6><strong>Price:</strong><i>₹699</i></h6>
+      <div>
+        <button class="btn btn-primary me-2" onclick="addToCart('Wings of Fire', '../img/wings_of_fire.jpeg', 699)">🛒 Add to Cart</button>
+        <button class="btn btn-success" onclick="buyNow('Wings of Fire', '../img/wings_of_fire.jpeg', 699)">💳 Buy Now</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pagination -->
+  <nav aria-label="Page navigation example">
+    <ul class="pagination justify-content-center">
+      <li class="page-item disabled"><a class="page-link" href="#">Previous</a></li>
+      <li class="page-item"><a class="page-link" href="novel1.html">1</a></li>
+      <li class="page-item"><a class="page-link" href="novel2.html">2</a></li>
+      <li class="page-item"><a class="page-link" href="novel2.html">Next</a></li>
+    </ul>
+  </nav>
+</div>
+
+<script>
+let cart = [];
+
+function addToCart(name, img, price) {
+  const existingItem = cart.find(item => item.name === name);
+  if (existingItem) existingItem.qty++;
+  else cart.push({ name, img, price, qty: 1 });
+
+  updateCartUI();
+  showToast(`${name} added to wishlist`);
+}
+
+function updateCartUI() {
+  const cartDropdown = document.getElementById('cart-dropdown');
+  const cartCount = document.getElementById('cart-count');
+  cartDropdown.innerHTML = '';
+  if (cart.length === 0) {
+    cartDropdown.innerHTML = '<li class="text-muted">Your cart is empty.</li>';
+    cartCount.textContent = 0;
+    return;
+  }
+  cartCount.textContent = cart.reduce((sum, item) => sum + item.qty, 0);
+  cart.forEach((item, index) => {
+    const li = document.createElement('li');
+    li.classList.add('mb-2');
+    li.innerHTML = `
+      <div class="d-flex align-items-center">
+        <img src="${item.img}" width="50" height="50" class="me-2 rounded">
+        <div class="flex-grow-1">
+          <strong>${item.name}</strong><br>
+          ₹${item.price} x ${item.qty} = ₹${item.price * item.qty}
+        </div>
+        <button class="btn btn-success btn-sm ms-2" onclick="buyCartItem(${index})">💳 Buy</button>
+      </div>
+    `;
+    cartDropdown.appendChild(li);
+  });
+}
+
+function buyCartItem(index) {
+  const item = cart[index];
+  localStorage.setItem('buyItem', JSON.stringify(item));
+  window.location.href = 'buy.html';
+}
+
+function buyNow(name, img, price) {
+    const item = { name, img, price, qty: 1 };
+    localStorage.setItem('buyItem', JSON.stringify(item));
+    window.location.href = 'login.html';
+  }
+
+// Toast notification function
+function showToast(message) {
+  const toastContainer = document.getElementById('toast-container');
+  const toastEl = document.createElement('div');
+  toastEl.className = 'toast align-items-center text-white bg-dark border-0 mb-2';
+  toastEl.setAttribute('role', 'alert');
+  toastEl.setAttribute('aria-live', 'assertive');
+  toastEl.setAttribute('aria-atomic', 'true');
+  toastEl.innerHTML = `
+    <div class="d-flex">
+      <div class="toast-body">${message}</div>
+      <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+    </div>
+  `;
+  toastContainer.appendChild(toastEl);
+  const toast = new bootstrap.Toast(toastEl);
+  toast.show();
+  setTimeout(() => { toastEl.remove(); }, 3000);
+}
+</script>
+
+</body>
+</html>

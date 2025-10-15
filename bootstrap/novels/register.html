@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register - Online Bookstore</title>
+<link href="../css/bootstrap.css" rel="stylesheet">
+<script src="../js/bootstrap.bundle.js"></script>
+<style>
+  body { background: #f8f9fa; }
+  .register-card { max-width: 400px; margin: 80px auto; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="card register-card shadow p-4">
+    <h2 class="text-center text-primary mb-4">Register</h2>
+    <form id="registerForm">
+      <div class="mb-3">
+        <label class="form-label">Name</label>
+        <input type="text" id="regName" class="form-control" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Email</label>
+        <input type="email" id="regEmail" class="form-control" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Password</label>
+        <input type="password" id="regPassword" class="form-control" required>
+      </div>
+      <button type="submit" class="btn btn-success w-100">Register</button>
+    </form>
+  </div>
+</div>
+
+<script>
+document.getElementById("registerForm").addEventListener("submit", function(e){
+  e.preventDefault();
+
+  const name = document.getElementById("regName").value;
+  const email = document.getElementById("regEmail").value;
+  const password = document.getElementById("regPassword").value;
+
+  if(name && email && password){
+    // Save user data in localStorage (demo)
+    localStorage.setItem("userName", name);
+    localStorage.setItem("userEmail", email);
+    localStorage.setItem("userPassword", password);
+
+    // mark user as logged in
+    localStorage.setItem("loggedIn", "true");
+    alert("Registration successful!");
+
+    // redirect to buy page
+    window.location.href = "buy.html";
+  } else {
+    alert("Please fill all fields.");
+  }
+});
+</script>
+
+</body>
+</html>

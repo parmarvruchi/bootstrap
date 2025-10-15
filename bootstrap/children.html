@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Children Books - Online Bookstore</title>
+  <link rel="stylesheet" href="css/bootstrap.css">
+  <script src="js/bootstrap.bundle.js"></script>
+</head>
+<body class="bg-light py-5">
+
+<div class="container">
+  <h2 class="mb-4 text-center text-primary">Children Books Collection</h2>
+
+  <div class="table-responsive">
+    <table class="table table-bordered table-hover align-middle">
+      <thead class="table-dark">
+        <tr>
+          <th>Series No</th>
+          <th>Book Name</th>
+          <th>Author</th>
+          <th>Price</th>
+          <th>Details</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>001</td>
+          <td>Charlie and the Chocolate Factory</td>
+          <td>Roald Dahl</td>
+          <td>₹399</td>
+          <td>
+            <button class="btn btn-primary btn-sm" onclick="openDetails('children/child1.html')">View Details</button>
+          </td>
+        </tr>
+        <tr>
+          <td>002</td>
+          <td>Matilda</td>
+          <td>Roald Dahl</td>
+          <td>₹350</td>
+          <td>
+            <button class="btn btn-primary btn-sm" onclick="openDetails('children/child1.html')">View Details</button>
+          </td>
+        </tr>
+        <tr>
+          <td>003</td>
+          <td>Harry Potter - Childern Edition</td>
+          <td>Harry Potter</td>
+          <td>₹399</td>
+          <td>
+            <button class="btn btn-primary btn-sm" onclick="openDetails('children/child1.html')">View Details</button>
+          </td>
+        </tr>
+        <tr>
+          <td>004</td>
+          <td>Peter Pan</td>
+          <td>J.M. Barriek</td>
+          <td>₹350</td>
+          <td>
+            <button class="btn btn-primary btn-sm" onclick="openDetails('children/child2.html')">View Details</button>
+          </td>
+        </tr>
+        <tr>
+          <td>005</td>
+          <td>Adventures of Tom Sawyer</td>
+          <td>Mark Twain's</td>
+          <td>₹299</td>
+          <td>
+            <button class="btn btn-primary btn-sm" onclick="openDetails('children/child2.html')">View Details</button>
+          </td>
+        </tr>
+        <tr>
+          <td>006</td>
+          <td>The Little Prince</td>
+          <td>Antoine de</td>
+          <td>₹399</td>
+          <td>
+            <button class="btn btn-primary btn-sm" onclick="openDetails('children/child2.html')">View Details</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+  function openDetails(fileName) {
+    window.open(fileName, '_blank');
+  }
+</script>
+
+</body>
+</html>

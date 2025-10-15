@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Miracle Books - Online Bookstore</title>
+  <link rel="stylesheet" href="css/bootstrap.css">
+  <script src="js/bootstrap.bundle.js"></script>
+</head>
+<body class="bg-light py-5">
+
+<div class="container">
+  <h2 class="mb-4 text-center text-primary">Miracle Books Collection</h2>
+
+  <div class="table-responsive">
+    <table class="table table-bordered table-hover align-middle">
+      <thead class="table-dark">
+        <tr>
+          <th>Series No</th>
+          <th>Book Name</th>
+          <th>Author</th>
+          <th>Price</th>
+          <th>Details</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>001</td>
+          <td>The Miracle Morning</td>
+          <td>Hal Elrod</td>
+          <td>₹399</td>
+          <td>
+            <button class="btn btn-primary btn-sm" onclick="openDetails('miracle/miracle1.html')">View Details</button>
+          </td>
+        </tr>
+        <tr>
+          <td>002</td>
+          <td>The Secret</td>
+          <td>Rhonda Byrne</td>
+          <td>₹499</td>
+          <td>
+            <button class="btn btn-primary btn-sm" onclick="openDetails('miracle/miracle1.html')">View Details</button>
+          </td>
+        </tr>
+        <tr>
+          <td>003</td>
+          <td>You Can Heal Your Lif</td>
+          <td>Louise Hay</td>
+          <td>₹299</td>
+          <td>
+            <button class="btn btn-primary btn-sm" onclick="openDetails('miracle/miracle1.html')">View Details</button>
+          </td>
+        </tr>
+        <tr>
+          <td>004</td>
+          <td>The Power of Now</td>
+          <td>Eckhart Tolle</td>
+          <td>₹499</td>
+          <td>
+            <button class="btn btn-primary btn-sm" onclick="openDetails('miracle/miracle2.html')">View Details</button>
+          </td>
+        </tr>
+        <tr>
+          <td>005</td>
+          <td>Think and Grow Rich</td>
+          <td>Napoleon Hill</td>
+          <td>₹399</td>
+          <td>
+            <button class="btn btn-primary btn-sm" onclick="openDetails('miracle/miracle2.html')">View Details</button>
+          </td>
+        </tr>
+        <tr>
+          <td>006</td>
+          <td>The Four Agreements</td>
+          <td>Don Miguel Ruiz</td>
+          <td>₹299</td>
+          <td>
+            <button class="btn btn-primary btn-sm" onclick="openDetails('miracle/miracle2.html')">View Details</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+
+<script>
+  function openDetails(fileName) {
+    window.open(fileName, '_blank');
+  }
+</script>
+
+</body>
+</html>

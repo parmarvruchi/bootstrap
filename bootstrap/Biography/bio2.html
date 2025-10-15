@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Biography Books - Page 2</title>
+  <link href="../css/bootstrap.css" rel="stylesheet" />
+  <script src="../js/bootstrap.bundle.js"></script>
+</head>
+<body>
+
+<!-- Fixed Top Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">Book Store</a>
+    <div class="dropdown ms-auto">
+      <button class="btn btn-outline-light" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+        🛒 Cart <span id="cart-count" class="badge bg-danger">0</span>
+      </button>
+      <ul id="cart-dropdown" class="dropdown-menu dropdown-menu-end p-3"
+          style="min-width: 350px; max-height: 400px; overflow-y: auto;">
+        <li class="text-muted">Your cart is empty.</li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div style="height: 70px;"></div>
+<div class="container">
+  <h2 class="mb-4 text-center text-primary">Biography Books - Page 2</h2>
+
+  <!-- Book 4 -->
+  <div class="row mb-5 align-items-center">
+    <div class="col-md-4"><img src="../img/becoming.jpeg" alt="Becoming" class="img-fluid rounded" /></div>
+    <div class="col-md-8">
+      <h3 class="bg-info text-dark p-2 rounded">4. Becoming</h3>
+      <p>Memoir of Michelle Obama, former First Lady of the United States, sharing her journey.</p>
+      <h6><strong>Price:</strong> ₹450</h6>
+      <div>
+        <button class="btn btn-primary me-2" onclick="addToCart('Becoming', '../img/becoming.jpeg', 450)">🛒 Add to Cart</button>
+        <button class="btn btn-success" onclick="buyNow('Becoming', '../img/becoming.jpeg', 450)">💳 Buy Now</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Book 5 -->
+  <div class="row mb-5 align-items-center">
+    <div class="col-md-4"><img src="../img/einstein.jpeg" alt="Einstein" class="img-fluid rounded" /></div>
+    <div class="col-md-8">
+      <h3 class="bg-info text-dark p-2 rounded">5. Einstein: His Life and Universe</h3>
+      <p>Biography of Albert Einstein by Walter Isaacson, highlighting achievements and personal life.</p>
+      <h6><strong>Price:</strong> ₹499</h6>
+      <div>
+        <button class="btn btn-primary me-2" onclick="addToCart('Einstein: His Life and Universe', '../img/einstein.jpeg', 499)">🛒 Add to Cart</button>
+        <button class="btn btn-success" onclick="buyNow('Einstein: His Life and Universe', '../img/einstein.jpeg', 499)">💳 Buy Now</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Book 6 -->
+  <div class="row mb-5 align-items-center">
+    <div class="col-md-4"><img src="../img/elon_musk.jpeg" alt="Elon Musk" class="img-fluid rounded" /></div>
+    <div class="col-md-8">
+      <h3 class="bg-info text-dark p-2 rounded">6. Elon Musk</h3>
+      <p>Biography of Elon Musk by Ashlee Vance, covering Tesla, SpaceX, and ventures.</p>
+      <h6><strong>Price:</strong> ₹449</h6>
+      <div>
+        <button class="btn btn-primary me-2" onclick="addToCart('Elon Musk', '../img/elon_musk.jpeg', 449)">🛒 Add to Cart</button>
+        <button class="btn btn-success" onclick="buyNow('Elon Musk', '../img/elon_musk.jpeg', 449)">💳 Buy Now</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pagination -->
+    <div class="text-center my-4">
+        <a href="bio1.html" class="btn btn-outline-primary me-2">Previous</a>
+        <a href="bio1.html" class="btn btn-outline-primary me-2">1</a>
+        <a href="bio2.html" class="btn btn-outline-primary me-2">2</a>
+        <a href="bio2.html" class="btn btn-outline-primary">Next</a>
+    </div>
+</div>
+
+<script>
+const cart = [];
+function updateCartDisplay() {
+  const cartCount = document.getElementById('cart-count');
+  const cartDropdown = document.getElementById('cart-dropdown');
+  cartDropdown.innerHTML = '';
+  if (cart.length === 0) {
+    cartCount.textContent = '0';
+    cartDropdown.innerHTML = '<li class="text-muted">Your cart is empty.</li>';
+    return;
+  }
+  const totalQuantity = cart.reduce((sum, item) => sum + item.quantity, 0);
+  cartCount.textContent = totalQuantity;
+  cart.forEach((item, index) => {
+    const li = document.createElement('li');
+    li.classList.add('mb-3');
+    li.innerHTML = `
+      <div class="d-flex align-items-center">
+        <img src="${item.image}" alt="${item.name}" style="width:50px;height:50px;object-fit:cover" class="me-2 rounded"/>
+        <div class="flex-grow-1">
+          <strong>${item.name}</strong><br/>
+          Quantity: ${item.quantity}<br/>
+          Price per item: ₹${item.price}<br/>
+          Subtotal: ₹${item.price * item.quantity}
+        </div>
+        <button class="btn btn-sm btn-danger ms-2" onclick="removeFromCart(${index})">Remove</button>
+      </div>`;
+    cartDropdown.appendChild(li);
+  });
+  const divider = document.createElement('li'); divider.innerHTML = '<hr class="dropdown-divider">';
+  cartDropdown.appendChild(divider);
+  const totalPrice = cart.reduce((sum, item) => sum + item.price*item.quantity,0);
+  const totalLi = document.createElement('li');
+  totalLi.classList.add('mb-2','text-end');
+  totalLi.innerHTML = `<strong>Total books: ${totalQuantity} | Total Price: ₹${totalPrice}</strong>`;
+  cartDropdown.appendChild(totalLi);
+  const buyAllLi = document.createElement('li');
+  buyAllLi.classList.add('text-center');
+  buyAllLi.innerHTML = `<button class="btn btn-success w-100" onclick="buyAll()">💳 Buy All</button>`;
+  cartDropdown.appendChild(buyAllLi);
+}
+function addToCart(name, image, price){
+  const index = cart.findIndex(item=>item.name===name);
+  if(index!==-1){cart[index].quantity+=1;}
+  else{cart.push({name,image,price,quantity:1});}
+  updateCartDisplay();
+}
+function removeFromCart(index){cart.splice(index,1); updateCartDisplay();}
+function buyNow(name,image,price){window.location.href=`buy.html?book=${encodeURIComponent(name)}&price=${encodeURIComponent(price)}&img=${encodeURIComponent(image)}`;}
+function buyAll(){const params = cart.map(item=>`book=${encodeURIComponent(item.name)}&quantity=${item.quantity}&price=${item.price}&img=${encodeURIComponent(item.image)}`).join('&'); window.location.href=`buy.html?${params}`;}
+updateCartDisplay();
+</script>
+
+</body>
+</html>

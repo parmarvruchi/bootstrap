@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Contact Form</title>
+  <link href="../css/bootstrap.css" rel="stylesheet">
+  <script src="../js/bootstrap.bundle.js"></script>
+  <style>
+    body { background: #f8f9fa; padding-top: 20px; }
+    .form-card { max-width: 600px; margin: auto; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="card shadow p-4 form-card">
+    <h2 class="text-center text-primary mb-4">Customer Contact Form</h2>
+
+    <form id="contactForm">
+
+      <!-- Name -->
+      <div class="mb-3">
+        <label class="form-label">Full Name</label>
+        <input type="text" class="form-control" placeholder="Enter your name" required>
+      </div>
+
+      <!-- Email -->
+      <div class="mb-3">
+        <label class="form-label">Email Address</label>
+        <input type="email" class="form-control" placeholder="Enter your email" required>
+      </div>
+
+      <!-- Message -->
+      <div class="mb-3">
+        <label class="form-label">Message</label>
+        <textarea class="form-control" rows="4" placeholder="Write your message here..." required></textarea>
+      </div>
+
+      <!-- Inquiry Type -->
+      <div class="mb-3">
+        <label class="form-label">Inquiry Type</label>
+        <select class="form-select" required>
+          <option value="">-- Select --</option>
+          <option>Order Issue</option>
+          <option>Refund Request</option>
+          <option>Book Availability</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <!-- Newsletter -->
+      <div class="form-check mb-3">
+        <input class="form-check-input" type="checkbox" id="newsletter">
+        <label class="form-check-label" for="newsletter">Subscribe to our newsletter</label>
+      </div>
+
+      <!-- Rating -->
+      <div class="mb-3">
+        <label class="form-label">Rate your experience</label><br>
+        <div class="form-check form-check-inline">
+          <input class="form-check-input" type="radio" name="rating" value="1">
+          <label class="form-check-label">1</label>
+        </div>
+        <div class="form-check form-check-inline">
+          <input class="form-check-input" type="radio" name="rating" value="2">
+          <label class="form-check-label">2</label>
+        </div>
+        <div class="form-check form-check-inline">
+          <input class="form-check-input" type="radio" name="rating" value="3">
+          <label class="form-check-label">3</label>
+        </div>
+        <div class="form-check form-check-inline">
+          <input class="form-check-input" type="radio" name="rating" value="4">
+          <label class="form-check-label">4</label>
+        </div>
+        <div class="form-check form-check-inline">
+          <input class="form-check-input" type="radio" name="rating" value="5">
+          <label class="form-check-label">5</label>
+        </div>
+      </div>
+
+      <!-- Submit -->
+      <button type="submit" class="btn btn-primary w-100">Submit</button>
+    </form>
+
+    <!-- Message -->
+    <div id="thankYouMsg" class="text-success text-center mt-3 fw-bold d-none">
+      ✅ Thank you for your feedback!
+    </div>
+
+  </div>
+</div>
+
+<script>
+  document.getElementById("contactForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    document.getElementById("thankYouMsg").classList.remove("d-none");
+    this.reset();
+  });
+</script>
+
+</body>
+</html>

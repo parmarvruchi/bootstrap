@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Biography - Online Bookstore</title>
+  <link rel="stylesheet" href="css/bootstrap.css">
+  <script src="js/bootstrap.bundle.js"></script>
+</head>
+<body class="bg-light py-5">
+
+<div class="container">
+  <h2 class="mb-4 text-center text-primary">Biography Collection</h2>
+
+  <div class="table-responsive">
+    <table class="table table-bordered table-hover align-middle">
+      <thead class="table-dark">
+        <tr>
+          <th>Series No</th>
+          <th>Book Name</th>
+          <th>Author</th>
+          <th>Price</th>
+          <th>Details</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>001</td>
+          <td>Wings of Fire</td>
+          <td>Dr. A.P.J. Abdul Kalam</td>
+          <td>₹299</td>
+          <td>
+            <button class="btn btn-primary btn-sm" onclick="openDetails('biography/bio1.html')">View Details</button>
+          </td>
+        </tr>
+        <tr>
+          <td>002</td>
+          <td>Steve Jobs</td>
+          <td>Walter Isaacson</td>
+          <td>₹499</td>
+          <td>
+            <button class="btn btn-primary btn-sm" onclick="openDetails('biography/bio1.html')">View Details</button>
+          </td>
+        </tr>
+        <tr>
+          <td>003</td>
+          <td>Long Walk to Freedom</td>
+          <td>Nelson Mandela</td>
+          <td>₹399</td>
+          <td>
+            <button class="btn btn-primary btn-sm" onclick="openDetails('biography/bio1.html')">View Details</button>
+          </td>
+        </tr>
+        <tr>
+          <td>004</td>
+          <td>Becoming</td>
+          <td>Michelle Obama</td>
+          <td>₹450</td>
+          <td>
+            <button class="btn btn-primary btn-sm" onclick="openDetails('biography/bio2.html')">View Details</button>
+          </td>
+        </tr>
+        <tr>
+          <td>005</td>
+          <td>Einstein: His Life and Universe</td>
+          <td>Walter Isaacson</td>
+          <td>₹499</td>
+          <td>
+            <button class="btn btn-primary btn-sm" onclick="openDetails('biography/bio2.html')">View Details</button>
+          </td>
+        </tr>
+        <tr>
+          <td>006</td>
+          <td>Elon Musk</td>
+          <td>Ashlee Vance</td>
+          <td>₹449</td>
+          <td>
+            <button class="btn btn-primary btn-sm" onclick="openDetails('biography/bio2.html')">View Details</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+  function openDetails(fileName) {
+    window.open(fileName, '_blank');
+  }
+</script>
+
+</body>
+</html>
